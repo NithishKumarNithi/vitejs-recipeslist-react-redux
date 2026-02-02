@@ -36,6 +36,9 @@ export default function RecipeList({ recipes, updatelikes }) {
                   Likes : {recipe.likes}
                 </button>
               </li>
+              <li>
+                <b>Favourite </b> : {recipe.favourite ? "Yes" : "No"}
+              </li>
             </ol>
           </li>
         );

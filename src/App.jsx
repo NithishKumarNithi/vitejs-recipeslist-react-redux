@@ -22,6 +22,7 @@ function App() {
     // add likes property to recipes
     const updateRecipes = result.recipes.map((recipe) => {
       recipe.likes = 0;
+      recipe.favourite = recipe.id > 5 ? true : false;
       return recipe;
     });
 
