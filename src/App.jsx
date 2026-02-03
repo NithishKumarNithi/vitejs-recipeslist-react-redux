@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { Card, CardBody, CardHeader } from './components/UI/Card';
-import RecipeList from './components/RecipeList';
+// import RecipeList from './components/RecipeList';
 import './App.css';
+
+const LazyRecipeComponent = lazy(() => import('./components/RecipeList'));
 
 function App() {
   const [recipes, setRecipes] = useState([]);
@@ -57,7 +59,10 @@ function App() {
           <h1> Famous Recipes </h1>
         </CardHeader>
         <CardBody>
-          <RecipeList recipes={recipes} updatelikes={updateLikes} />
+        <Suspense fallback={<div style={{color: "red"}}> @Loading Recipes...</div>}>
+          {/* <RecipeList recipes={recipes} updatelikes={updateLikes} /> */}
+          <LazyRecipeComponent recipes={recipes} updatelikes={updateLikes} />
+        </Suspense>
         </CardBody>
       </Card>
     </>
