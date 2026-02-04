@@ -17,10 +17,6 @@ function App() {
 
     const result = await fetchRecipe.json();
 
-    if (result.length === 0) {
-      throw Error('Data not found');
-    }
-
     // add likes property to recipes
     const updateRecipes = result.recipes.map((recipe) => {
       recipe.likes = 0;

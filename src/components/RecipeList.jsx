@@ -4,6 +4,10 @@ export default function RecipeList({ recipes, updatelikes }) {
     updatelikes(id);
   }
 
+  if (recipes.length === 0) {
+    return ( <h1>Data not found</h1>);
+  }
+
   return (
     <ul className="recipes">
       {recipes.map((recipe) => {
